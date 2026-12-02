@@ -1,3 +1,31 @@
+2026.12.02, v5.0.0
+
+feature:
+- 8b5186f pipe-io: migrate to ESM
+- c11cb61 pipe-io: try-to-catch v4.1.0
+- acd3bc5 pipe-io: through2 v5.0.13
+- f33db9e pipe-io: tar-stream v3.3.0
+- 99efa8f pipe-io: tar-fs v3.1.4
+- f6769c6 pipe-io: supertape v13.6.2
+- 2d14125 pipe-io: serve-once v4.0.1
+- 602aa9c pipe-io: putout v42.26.7
+- 3956c61 pipe-io: pullout v6.1.0
+- 28e0fb5 pipe-io: nodemon v3.1.14
+- 692664b pipe-io: madrun v13.0.4
+- 0451c8b pipe-io: eslint-plugin-putout v31.5.0
+- 987e7cd pipe-io: eslint v10.16.0
+- e09fb75 pipe-io: superc8 v12.7.0
+- bc98799 (package) eslint-plugin-putout v6.11.1
+- f1bd546 (package) madrun v8.3.8
+- dc1ede2 (package) putout v13.1.2
+- 073c604 (package) supertape v4.4.0
+- 36058f0 (package) supertape v2.0.1
+- 5059d98 (package) eslint-plugin-putout v5.0.1
+- e386515 (package) madrun v7.0.0
+- 0cea369 (package) through2 v4.0.2
+- 10396a0 (package) putout v9.1.0
+- 6f5b3b0 (package) eslint v7.3.1
+
 2020.04.14, v4.0.1
 
 fix:

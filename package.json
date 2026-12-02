@@ -1,6 +1,6 @@
 {
   "name": "pipe-io",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "type": "module",
   "author": "coderaiser <mnemonic.enemy@gmail.com> (https://github.com/coderaiser)",
   "description": "Pipe streams and handle events",
