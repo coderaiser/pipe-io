@@ -36,7 +36,7 @@
     "gunzip-maybe": "^1.4.1",
     "madrun": "^13.0.4",
     "nodemon": "^3.1.14",
-    "pullout": "^4.0.0",
+    "pullout": "^6.1.0",
     "pump": "^3.0.0",
     "putout": "^13.1.2",
     "serve-once": "^2.0.0",
