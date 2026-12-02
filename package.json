@@ -44,7 +44,7 @@
     "supertape": "^13.6.2",
     "tar-fs": "^3.1.4",
     "tar-stream": "^3.3.0",
-    "through2": "^4.0.2",
+    "through2": "^5.0.13",
     "try-to-catch": "^3.0.0"
   }
 }
