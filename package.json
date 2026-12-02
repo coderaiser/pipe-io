@@ -38,7 +38,7 @@
     "nodemon": "^3.1.14",
     "pullout": "^6.1.0",
     "pump": "^3.0.0",
-    "putout": "^13.1.2",
+    "putout": "^42.26.7",
     "serve-once": "^2.0.0",
     "superc8": "^12.7.0",
     "supertape": "^4.4.0",
