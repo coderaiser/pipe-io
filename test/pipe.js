@@ -180,7 +180,7 @@ test('file1 | gzip | file2: no errors', async (t) => {
     
     fs.unlinkSync(nameTmp);
     
-    t.deepEqual(zip, file2, 'file gziped');
+    t.deepEqual(zip, file2, 'file gzipped');
     t.end();
 });
 
@@ -365,7 +365,7 @@ test('file1, file2 | options: end: false', async (t) => {
     
     const {length} = await readFile(__filename);
     
-    t.equal(body.length, length * 2, 'reponse == file * 2');
+    t.equal(body.length, length * 2, 'response == file * 2');
     t.end();
 });
 
@@ -383,7 +383,7 @@ test('file1, file2 | options: empty object', async (t) => {
     
     const {length} = await readFile(__filename);
     
-    t.equal(body.length, length, 'reponse == file');
+    t.equal(body.length, length, 'response == file');
     t.end();
 });
 

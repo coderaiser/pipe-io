@@ -22,7 +22,7 @@ feature:
 - e09fb75 pipe-io: superc8 v12.7.0
 - bc98799 (package) eslint-plugin-putout v6.11.1
 - f1bd546 (package) madrun v8.3.8
-- dc1ede2 (package) putout v13.1.2
+- dc1edge2 (package) putout v13.1.2
 - 073c604 (package) supertape v4.4.0
 - 36058f0 (package) supertape v2.0.1
 - 5059d98 (package) eslint-plugin-putout v5.0.1
@@ -185,7 +185,7 @@ feature:
 2017.01.20, v2.0.2
 
 fix:
-- (pipe) file1 | gunzip | untar: erro header check: gz
+- (pipe) file1 | gunzip | untar: error header check: gz
 
 feature:
 - (package) buble v0.15.1
@@ -317,7 +317,7 @@ fix:
 2015.04.21, v1.1.29
 
 fix:
-- (pipe) write open: return error only when it occures
+- (pipe) write open: return error only when it occurs
 
 
 2015.04.21, v1.1.28
@@ -493,7 +493,7 @@ feature:
 2014.11.21, v1.1.1
 
 fix:
-- (pipe) if error when write to file -> exeption
+- (pipe) if error when write to file -> exception
 
 
 2014.11.3, v1.1.0
@@ -506,7 +506,7 @@ feature:
 
 feature:
 - (npmignore) add
-- (gitignore) rm not neaded
+- (gitignore) rm not needed
 
 
 2014.10.31, v1.0.0

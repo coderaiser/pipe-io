@@ -10,8 +10,8 @@ npm i pipe-io
 
 ## `pipe`
 
-Create pipe between streams and adds callback wich would
-be called once whenever everything is done, or error occures.
+Create pipe between streams and adds callback which would
+be called once whenever everything is done, or error occurs.
 
 ```js
 import fs from 'node:fs';
