@@ -39,7 +39,7 @@
     "pullout": "^6.1.0",
     "pump": "^3.0.0",
     "putout": "^42.26.7",
-    "serve-once": "^2.0.0",
+    "serve-once": "^4.0.1",
     "superc8": "^12.7.0",
     "supertape": "^4.4.0",
     "tar-fs": "^2.0.0",
