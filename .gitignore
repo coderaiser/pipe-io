@@ -1,7 +1,10 @@
-npm-debug.log
+*.swp
+*.log
+*.lock
+
+.nyc_output
+.putoutcache
+.idea
+
 node_modules
 coverage
-.nyc_output
-*.swp
-
-.putoutcache

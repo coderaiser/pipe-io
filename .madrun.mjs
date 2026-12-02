@@ -7,9 +7,8 @@ export default {
     'fresh:lint': () => run('lint', '--fresh'),
     'lint:fresh': () => run('lint', '--fresh'),
     'lint:test': () => 'putout -c .putoutrc.test test',
-    'watch:test': async () => await run('watcher', await run('test')),
+    'watch:test': async () => await run('watcher', `"${await run('test')}"`),
     'watcher': () => 'nodemon -w lib -w test -x',
-    'coverage': () => 'nyc npm test',
-    'report': () => 'nyc report --reporter=text-lcov | coveralls',
+    'coverage': () => 'c8 npm test',
+    'report': () => 'c8 report --reporter=lcov',
 };
-

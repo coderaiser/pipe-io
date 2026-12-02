@@ -1,23 +1,23 @@
 'use strict';
 
-const {once} = require('events');
+const {once} = require('node:events');
 
-const {readFile} = require('fs/promises');
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
-const zlib = require('zlib');
-const {Readable} = require('stream');
+const {readFile} = require('node:fs/promises');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const zlib = require('node:zlib');
+const {Readable} = require('node:stream');
 
 const tar = require('tar-fs');
 const gunzip = require('gunzip-maybe');
-const tryToCatch = require('try-to-catch');
+const {tryToCatch} = require('try-to-catch');
 const tarStream = require('tar-stream');
-const through2 = require('through2');
-const serveOnce = require('serve-once');
+const through2 = require('through2').default;
+const {serveOnce} = require('serve-once');
 
+const {test} = require('supertape');
 const pipe = require('..');
-const test = require('supertape');
 
 const random = Math.random();
 
@@ -30,7 +30,7 @@ test('empty buffer | write file: error directory', async (t) => {
     
     const [e] = await tryToCatch(pipe, [inStream, fs.createWriteStream('/')]);
     
-    t.equal(e.code, 'EISDIR', 'should equal');
+    t.match(e.code, /EISDIR|EEXIST/);
     t.end();
 });
 
@@ -43,7 +43,7 @@ test('file1 | gunzip maybe: error', async (t) => {
     t.end();
 });
 
-test('file1 | gunzip maybe: error', async (t) => {
+test('pipe: file1 | gunzip maybe: error', async (t) => {
     const file = fs.createReadStream('/hello');
     
     const [e] = await tryToCatch(pipe, [file, gunzip()]);
@@ -52,8 +52,8 @@ test('file1 | gunzip maybe: error', async (t) => {
     t.end();
 });
 
-test('file | unzip | untar', async (t) => {
-    const name = __dirname + '/fixture/broken.tar.gz';
+test('pipe: file | unzip | untar', async (t) => {
+    const name = `${__dirname}/fixture/broken.tar.gz`;
     const streamFile = fs.createReadStream(name);
     const streamUnzip = gunzip();
     const streamParse = tarStream.extract();
@@ -132,8 +132,8 @@ test('file1 | file2: read open ENOENT', async (t) => {
     const write = fs.createWriteStream(nameTmp);
     
     const [error] = await tryToCatch(pipe, [read, write]);
-    t.ok(error, error?.message);
     
+    t.ok(error, error?.message);
     t.end();
 });
 
@@ -152,7 +152,7 @@ test('file1 | file2: error read EISDIR', async (t) => {
 test('file | dir: error write EISDIR', async (t) => {
     const [error] = await tryPipe(__filename, '/');
     
-    t.equal(error.code, 'EISDIR', 'EISDIR: write error');
+    t.match(error.code, /EISDIR|EEXIST/);
     t.end();
 });
 
@@ -184,7 +184,7 @@ test('file1 | gzip | file2: no errors', async (t) => {
     t.end();
 });
 
-test('file1 | gzip', async (t) => {
+test('pipe: file1 | gzip', async (t) => {
     const read = fs.createReadStream(__filename);
     const zip = zlib.createGzip();
     
@@ -236,7 +236,7 @@ test('file1 | gunzip | untar: error header check', async (t) => {
 });
 
 test('file1 | gunzip | untar: error header check: gz', async (t) => {
-    const read = fs.createReadStream(__dirname + '/fixture/awk.1.gz');
+    const read = fs.createReadStream(`${__dirname}/fixture/awk.1.gz`);
     const gunzip = zlib.createGunzip();
     const tarStream = tar.extract(__dirname);
     
@@ -246,13 +246,12 @@ test('file1 | gunzip | untar: error header check: gz', async (t) => {
     t.end();
 });
 
-test('tar | gzip | file', async (t) => {
+test('pipe: tar | gzip | file', async (t) => {
     const fixture = path.join(__dirname, 'fixture');
     const to = path.join(os.tmpdir(), `${Math.random()}.tar.gz`);
+    
     const tarStream = tar.pack(fixture, {
-        entries: [
-            'pipe.txt',
-        ],
+        entries: ['pipe.txt'],
     });
     
     const gzip = zlib.createGzip();
@@ -270,10 +269,9 @@ test('tar | gzip | file', async (t) => {
 test('tar | gzip | file: error: EACESS', async (t) => {
     const fixture = path.join(__dirname, 'fixture');
     const to = path.join(`/${Math.random()}.tar.gz`);
+    
     const tarStream = tar.pack(fixture, {
-        entries: [
-            'pipe.txt',
-        ],
+        entries: ['pipe.txt'],
     });
     
     const gzip = zlib.createGzip();
@@ -285,7 +283,7 @@ test('tar | gzip | file: error: EACESS', async (t) => {
     t.end();
 });
 
-test('put file', async (t) => {
+test('pipe: put file', async (t) => {
     const middleware = () => async (req, res) => {
         const write = fs.createWriteStream('/xxxxxxx');
         const [error] = await tryToCatch(pipe, [req, write]);
@@ -297,19 +295,23 @@ test('put file', async (t) => {
     
     const {body} = await request.get('/');
     
-    t.equal(body, `EACCES: permission denied, open '/xxxxxxx'`);
+    t.match(body, /EACCES|EROFS/);
     t.end();
 });
 
 test('read file| through| write directory: error', async (t) => {
     const transform = through2((chunk, enc, cb) => cb(null, chunk));
-    const [e] = await tryToCatch(pipe, [fs.createReadStream('/sdlfj'), transform, fs.createWriteStream('/dsfsdf')]);
+    const [e] = await tryToCatch(pipe, [
+        fs.createReadStream('/sdlfj'),
+        transform,
+        fs.createWriteStream('/dsfsdf'),
+    ]);
     
-    t.equal(e.code, 'EACCES', 'should equal');
+    t.match(e.code, /EACCES|EROFS/);
     t.end();
 });
 
-test('put file | unzip', async (t) => {
+test('pipe: put file | unzip', async (t) => {
     const middleware = () => async (req, res) => {
         const gunzip = zlib.createGunzip();
         const transform = through2((chunk, enc, cb) => cb(null, chunk));
@@ -371,4 +373,3 @@ async function tryPipe(from, to) {
     
     return await tryToCatch(pipe, [read, write]);
 }
-

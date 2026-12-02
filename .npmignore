@@ -1,7 +1,11 @@
-.*
-test
 *.swp
-coverage
+*.log
+*.config.*
+*.lock
+
+.*
 
 madrun.js
 
+test
+coverage
