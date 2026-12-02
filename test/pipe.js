@@ -6,6 +6,7 @@ import os from 'node:os';
 import zlib from 'node:zlib';
 import {Readable} from 'node:stream';
 import {fileURLToPath} from 'node:url';
+import {setTimeout as wait} from 'node:timers/promises';
 import tar from 'tar-fs';
 import gunzip from 'gunzip-maybe';
 import {tryToCatch} from 'try-to-catch';
@@ -13,6 +14,7 @@ import tarStream from 'tar-stream';
 import through2 from 'through2';
 import {serveOnce} from 'serve-once';
 import {test} from 'supertape';
+import bzip2Stream from 'unbzip2-stream';
 import {pipe} from '../lib/pipe.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -306,6 +308,26 @@ test('read file| through| write directory: error', async (t) => {
     ]);
     
     t.match(e.code, /EACCES|EROFS/);
+    t.end();
+});
+
+test('file | unbzip2 | untar: error no magic number: non-zlib middle stream must not hang', async (t) => {
+    const name = `${__dirname}/fixture/not-bzip2.txt`;
+    const streamFile = fs.createReadStream(name);
+    const streamUnbzip2 = bzip2Stream();
+    const streamParse = tarStream.extract();
+    
+    streamParse.on('entry', (header, entryStream, next) => {
+        entryStream.resume();
+        entryStream.on('end', next);
+    });
+    
+    const result = await Promise.race([
+        tryToCatch(pipe, [streamFile, streamUnbzip2, streamParse]),
+        wait(1000, 'TIMEOUT'),
+    ]);
+    
+    t.notEqual(result, 'TIMEOUT', 'pipe() must settle, not hang, when a non-zlib middle stream errors after the source has already ended');
     t.end();
 });
 
