@@ -32,7 +32,7 @@
   "main": "lib/pipe.js",
   "devDependencies": {
     "eslint": "^10.16.0",
-    "eslint-plugin-putout": "^6.11.1",
+    "eslint-plugin-putout": "^31.5.0",
     "gunzip-maybe": "^1.4.1",
     "madrun": "^8.3.8",
     "nodemon": "^2.0.3",
