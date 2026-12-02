@@ -41,7 +41,7 @@
     "putout": "^42.26.7",
     "serve-once": "^4.0.1",
     "superc8": "^12.7.0",
-    "supertape": "^4.4.0",
+    "supertape": "^13.6.2",
     "tar-fs": "^2.0.0",
     "tar-stream": "^2.1.0",
     "through2": "^4.0.2",
