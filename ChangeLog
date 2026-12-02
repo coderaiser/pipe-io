@@ -1,3 +1,8 @@
+2026.12.02, v5.1.0
+
+feature:
+- 28c0336 pipe-io: resolve a pipe when a non-zlib middle stream errors
+
 2026.12.02, v5.0.0
 
 feature:
