@@ -1,7 +1,7 @@
 {
   "name": "pipe-io",
   "version": "4.0.1",
-  "type": "commonjs",
+  "type": "module",
   "author": "coderaiser <mnemonic.enemy@gmail.com> (https://github.com/coderaiser)",
   "description": "Pipe streams and handle events",
   "homepage": "http://github.com/coderaiser/pipe-io",

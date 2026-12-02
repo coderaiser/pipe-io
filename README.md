@@ -14,10 +14,9 @@ Create pipe between streams and adds callback wich would
 be called once whenever everything is done, or error occures.
 
 ```js
-const fs = require('node:fs');
-
-const pipe = require('pipe-io');
-const {tryToCatch} = require('try-to-catch');
+import fs from 'node:fs';
+import {pipe} from 'pipe-io';
+import {tryToCatch} from 'try-to-catch';
 
 const NAME = 'README.md';
 const NAME2 = 'README2.md';

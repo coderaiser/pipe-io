@@ -1,24 +1,22 @@
-'use strict';
+import {once} from 'node:events';
+import {readFile} from 'node:fs/promises';
+import fs from 'node:fs';
+import path, {dirname} from 'node:path';
+import os from 'node:os';
+import zlib from 'node:zlib';
+import {Readable} from 'node:stream';
+import {fileURLToPath} from 'node:url';
+import tar from 'tar-fs';
+import gunzip from 'gunzip-maybe';
+import {tryToCatch} from 'try-to-catch';
+import tarStream from 'tar-stream';
+import through2 from 'through2';
+import {serveOnce} from 'serve-once';
+import {test} from 'supertape';
+import {pipe} from '../lib/pipe.js';
 
-const {once} = require('node:events');
-
-const {readFile} = require('node:fs/promises');
-const fs = require('node:fs');
-const path = require('node:path');
-const os = require('node:os');
-const zlib = require('node:zlib');
-const {Readable} = require('node:stream');
-
-const tar = require('tar-fs');
-const gunzip = require('gunzip-maybe');
-const {tryToCatch} = require('try-to-catch');
-const tarStream = require('tar-stream');
-const through2 = require('through2').default;
-const {serveOnce} = require('serve-once');
-
-const {test} = require('supertape');
-const pipe = require('..');
-
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 const random = Math.random();
 
 test('empty buffer | write file: error directory', async (t) => {
@@ -247,7 +245,7 @@ test('file1 | gunzip | untar: error header check: gz', async (t) => {
 });
 
 test('pipe: tar | gzip | file', async (t) => {
-    const fixture = path.join(__dirname, 'fixture');
+    const fixture = new URL('fixture', import.meta.url).pathname;
     const to = path.join(os.tmpdir(), `${Math.random()}.tar.gz`);
     
     const tarStream = tar.pack(fixture, {
@@ -267,7 +265,7 @@ test('pipe: tar | gzip | file', async (t) => {
 });
 
 test('tar | gzip | file: error: EACESS', async (t) => {
-    const fixture = path.join(__dirname, 'fixture');
+    const fixture = new URL('fixture', import.meta.url).pathname;
     const to = path.join(`/${Math.random()}.tar.gz`);
     
     const tarStream = tar.pack(fixture, {
